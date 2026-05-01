@@ -7,7 +7,6 @@ test.describe('User Registration', () => {
     await page.goto('/index.php?route=account/register');
     await expect(page.getByRole('heading', { name: 'Register Account' })).toBeVisible();
 
-    
     const userData = {
       firstName: faker.person.firstName(),
       lastName: faker.person.lastName(),
@@ -21,6 +20,7 @@ test.describe('User Registration', () => {
     await page.getByRole('textbox', { name: 'Telephone' }).fill(userData.phoneNumber);
     await page.getByRole('textbox', { name: 'Password*' }).fill(userData.password); 
     await page.getByRole('textbox', { name: 'Password Confirm*' }).fill(userData.password); 
+    await page.getByText('Yes').check();   
     await page.getByText('I have read and agree to the').check(); 
     await page.getByRole('button', { name: 'Continue' }).click();
     await expect(page).toHaveURL(/.*account\/success.*/);

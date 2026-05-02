@@ -1,5 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
-import { UserData } from '@fixtures/user-data';
+import { UserData } from '../fixtures/user-data';
 
 export class RegisterPage {
   readonly page: Page;
@@ -28,7 +28,7 @@ export class RegisterPage {
     this.continueButton = page.getByRole('button', { name: 'Continue' });
   }
 
-  async goTo(): Promise<void> {
+  async goto(): Promise<void> {
     await this.page.goto('/index.php?route=account/register');
     await expect(this.heading).toBeVisible();
   }

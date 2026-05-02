@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
-import { RegisterPage } from '@pages/RegisterPage';
-import { generateUserData } from '@fixtures/user-data';
+import { RegisterPage } from '../src/pages/RegisterPage';
+import { generateUserData } from '../src/fixtures/user-data';
 
 test.describe('User Registration', () => {
   test('should register a new user with valid data', async ({ page }) => {
     //Arrange
     const registerPage = new RegisterPage(page);
     const userData = generateUserData();
-    await registerPage.goTo();
+    await registerPage.goto();
 
     //Act
     await registerPage.fillRegistrationForm(userData);

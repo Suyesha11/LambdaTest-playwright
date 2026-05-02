@@ -3,6 +3,8 @@ import { RegisterPage } from '../src/pages/RegisterPage';
 import { generateUserData } from '../src/fixtures/user-data';
 
 test.describe('User Registration', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test('should register a new user with valid data', async ({ page }) => {
     //Arrange
     const registerPage = new RegisterPage(page);

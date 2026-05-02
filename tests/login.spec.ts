@@ -10,6 +10,8 @@ if (!email || !password) {
 }
 
 test.describe('User Login', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
+
   test('should successfully Login', async ({ page }) => {
     const loginPage = new LoginPage(page);
     await loginPage.goto();

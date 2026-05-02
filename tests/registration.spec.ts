@@ -1,13 +1,12 @@
-import { test, expect } from '@playwright/test';
-import { RegisterPage } from '../src/pages/RegisterPage';
+import { test, expect } from '../src/fixtures/test-fixtures';
 import { generateUserData } from '../src/fixtures/user-data';
 
 test.describe('User Registration', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('should register a new user with valid data', async ({ page }) => {
+  test('should register a new user with valid data', async ({ registerPage, page }) => {
     //Arrange
-    const registerPage = new RegisterPage(page);
+
     const userData = generateUserData();
     await registerPage.goto();
 

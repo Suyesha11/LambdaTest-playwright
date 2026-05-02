@@ -1,5 +1,4 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../src/pages/LoginPage';
+import { test, expect } from '../src/fixtures/test-fixtures';
 
 // Required env vars - see .env.example
 const email = process.env.TEST_USER_EMAIL;
@@ -12,8 +11,7 @@ if (!email || !password) {
 test.describe('User Login', () => {
   test.use({ storageState: { cookies: [], origins: [] } });
 
-  test('should successfully Login', async ({ page }) => {
-    const loginPage = new LoginPage(page);
+  test('should successfully Login', async ({ page, loginPage }) => {
     await loginPage.goto();
     await loginPage.fillLoginForm(email, password);
     await loginPage.submit();

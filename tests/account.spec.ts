@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '../src/fixtures/test-fixtures';
 
 test.describe('Account page (authenticated)', () => {
   test('should display account dashboard', async ({ page }) => {
